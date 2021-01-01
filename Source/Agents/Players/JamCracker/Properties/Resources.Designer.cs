@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Polycode.RetroPlayer.Agent.Player.JamCracker.Properties {
+namespace Polycode.NostalgicPlayer.Agent.Player.JamCracker.Properties {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace Polycode.RetroPlayer.Agent.Player.JamCracker.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Polycode.RetroPlayer.Agent.Player.JamCracker.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Polycode.NostalgicPlayer.Agent.Player.JamCracker.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

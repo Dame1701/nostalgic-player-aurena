@@ -7,7 +7,7 @@
     <ProjectGuid>{490BCA2E-89E9-44DA-AC33-4BF09609346D}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Polycode.RetroPlayer.Agent.Player.JamCracker</RootNamespace>
+    <RootNamespace>Polycode.NostalgicPlayer.Agent.Player.JamCracker</RootNamespace>
     <AssemblyName>JamCracker</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -48,16 +48,16 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\RetroPlayerKit\RetroPlayerKit.csproj">
-      <Project>{391acd4a-55f4-4687-a38e-83f9bc42a870}</Project>
-      <Name>RetroPlayerKit</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\NostalgicPlayerKit\NostalgicPlayerKit.csproj">
+      <Project>{391acd4a-55f4-4687-a38e-83f9bc42a870}</Project>
+      <Name>NostalgicPlayerKit</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
