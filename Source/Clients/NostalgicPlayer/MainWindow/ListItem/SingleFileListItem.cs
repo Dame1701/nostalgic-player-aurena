@@ -16,8 +16,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 	/// </summary>
 	public class SingleFileListItem : IModuleListItem
 	{
-		private readonly string fileName;
-
+		#region IModuleListItem implementation
 		/********************************************************************/
 		/// <summary>
 		/// Constructor
@@ -25,7 +24,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 		/********************************************************************/
 		public SingleFileListItem(string fullFileName)
 		{
-			fileName = fullFileName;
+			FileName = fullFileName;
 		}
 
 
@@ -39,7 +38,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 		{
 			get
 			{
-				return Path.GetFileName(fileName);
+				return Path.GetFileName(FileName);
 			}
 		}
 
@@ -52,7 +51,18 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 		/********************************************************************/
 		public ModuleStream OpenStream()
 		{
-			return new ModuleStream(new FileStream(fileName, FileMode.Open, FileAccess.Read));
+			return new ModuleStream(new FileStream(FileName, FileMode.Open, FileAccess.Read));
+		}
+		#endregion
+
+		/********************************************************************/
+		/// <summary>
+		/// Return the file name to the file
+		/// </summary>
+		/********************************************************************/
+		public string FileName
+		{
+			get;
 		}
 	}
 }
