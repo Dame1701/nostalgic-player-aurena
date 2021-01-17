@@ -72,5 +72,19 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.Containers.Settings
 
 			set => settings.SetIntEntry("General", "MasterVolume", value);
 		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Open module information window
+		/// </summary>
+		/********************************************************************/
+		public bool OpenModuleInformationWindow
+		{
+			get => settings.GetBoolEntry("Window", "InfoOpenWindow");
+
+			set => settings.SetBoolEntry("Window", "InfoOpenWindow", value);
+		}
 	}
 }
