@@ -86,5 +86,19 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.Containers.Settings
 
 			set => settings.SetBoolEntry("Window", "InfoOpenWindow", value);
 		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Open sample information window
+		/// </summary>
+		/********************************************************************/
+		public bool OpenSampleInformationWindow
+		{
+			get => settings.GetBoolEntry("Window", "SampleOpenWindow");
+
+			set => settings.SetBoolEntry("Window", "SampleOpenWindow", value);
+		}
 	}
 }

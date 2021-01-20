@@ -56,10 +56,12 @@ namespace Polycode.NostalgicPlayer.PlayerLibrary.Containers
 		/// Constructor
 		/// </summary>
 		/********************************************************************/
-		internal ModuleInfoStatic(string moduleName, string author, string moduleFormat, string playerName, int channels, long moduleSize, ModulePlayerSupportFlag supportFlag, int maxSongNumber) : this(moduleName, author, moduleFormat, playerName, channels, moduleSize)
+		internal ModuleInfoStatic(string moduleName, string author, string moduleFormat, string playerName, int channels, long moduleSize, ModulePlayerSupportFlag supportFlag, int maxSongNumber, InstrumentInfo[] instruments, SampleInfo[] samples) : this(moduleName, author, moduleFormat, playerName, channels, moduleSize)
 		{
 			this.supportFlag = supportFlag;
 			MaxSongNumber = maxSongNumber;
+			Instruments = instruments;
+			Samples = samples;
 		}
 
 		#region Common properties
@@ -159,6 +161,30 @@ namespace Polycode.NostalgicPlayer.PlayerLibrary.Containers
 			{
 				return (supportFlag & ModulePlayerSupportFlag.SetPosition) != 0;
 			}
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Return all the instruments in the module
+		/// </summary>
+		/********************************************************************/
+		public InstrumentInfo[] Instruments
+		{
+			get;
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Return all the samples in the module
+		/// </summary>
+		/********************************************************************/
+		public SampleInfo[] Samples
+		{
+			get;
 		}
 		#endregion
 	}
