@@ -29,6 +29,20 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.Containers.Settings
 
 		/********************************************************************/
 		/// <summary>
+		/// Start scanning path
+		/// </summary>
+		/********************************************************************/
+		public string StartScan
+		{
+			get => settings.GetStringEntry("Path", "StartScan");
+
+			set => settings.SetStringEntry("Path", "StartScan", value);
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
 		/// Module start path
 		/// </summary>
 		/********************************************************************/
