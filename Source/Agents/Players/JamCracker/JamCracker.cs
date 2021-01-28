@@ -6,12 +6,14 @@
 /* Copyright (C) 2021 by Polycode / NostalgicPlayer team.                     */
 /* All rights reserved.                                                       */
 /******************************************************************************/
+using System;
 using System.Runtime.InteropServices;
 using Polycode.NostalgicPlayer.Kit.Bases;
+using Polycode.NostalgicPlayer.Kit.Containers;
 using Polycode.NostalgicPlayer.Kit.Interfaces;
 
 // This is needed to uniquely identify this agent
-[assembly: Guid("490bca2e-89e9-44da-ac33-4bf09609346d")]
+[assembly: Guid("490BCA2E-89E9-44DA-AC33-4BF09609346D")]
 
 namespace Polycode.NostalgicPlayer.Agent.Player.JamCracker
 {
@@ -38,14 +40,17 @@ namespace Polycode.NostalgicPlayer.Agent.Player.JamCracker
 
 		/********************************************************************/
 		/// <summary>
-		/// Returns a description of this agent
+		/// Returns all the formats/types this agent supports
 		/// </summary>
 		/********************************************************************/
-		public override string Description
+		public override AgentSupportInfo[] AgentInformation
 		{
 			get
 			{
-				return Resources.IDS_DESCRIPTION;
+				return new AgentSupportInfo[]
+				{
+					new AgentSupportInfo(Resources.IDS_NAME, Resources.IDS_DESCRIPTION, Guid.Parse("68CFC1DF-F171-4A2A-AC43-D5173C3EE5A3"))
+				};
 			}
 		}
 
@@ -56,7 +61,7 @@ namespace Polycode.NostalgicPlayer.Agent.Player.JamCracker
 		/// Creates a new worker instance
 		/// </summary>
 		/********************************************************************/
-		public override IAgentWorker CreateInstance()
+		public override IAgentWorker CreateInstance(Guid typeId)
 		{
 			return new JamCrackerWorker();
 		}

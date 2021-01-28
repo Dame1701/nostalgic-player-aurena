@@ -9,6 +9,7 @@
 using System;
 using System.Windows.Forms;
 using Polycode.NostalgicPlayer.Client.GuiPlayer.Containers.Settings;
+using Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow;
 using Polycode.NostalgicPlayer.Client.GuiPlayer.Modules;
 using Polycode.NostalgicPlayer.Kit.Utility;
 using Polycode.NostalgicPlayer.PlayerLibrary.Agent;
@@ -35,6 +36,18 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		#region ISettingsPage implementation
 		/********************************************************************/
 		/// <summary>
+		/// Will prepare to handle the settings
+		/// </summary>
+		/********************************************************************/
+		public void InitSettings(Manager agentManager, ModuleHandler moduleHandler, MainWindowForm mainWindow, Settings userSettings, Settings windowSettings)
+		{
+			pathSettings = new PathSettings(userSettings);
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
 		/// Will make a backup of settings that can be changed in real-time
 		/// </summary>
 		/********************************************************************/
@@ -49,10 +62,8 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		/// Will read the settings and set all the controls
 		/// </summary>
 		/********************************************************************/
-		public void InitSettings(Manager agentManager, ModuleHandler moduleHandler, Settings userSettings)
+		public void ReadSettings()
 		{
-			pathSettings = new PathSettings(userSettings);
-
 			startScanTextBox.Text = pathSettings.StartScan;
 			moduleTextBox.Text = pathSettings.Modules;
 			listTextBox.Text = pathSettings.ModuleList;
@@ -65,7 +76,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		/// Will read the window settings
 		/// </summary>
 		/********************************************************************/
-		public void InitWindowSettings(Settings windowSettings)
+		public void ReadWindowSettings()
 		{
 		}
 
@@ -77,7 +88,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		/// settings
 		/// </summary>
 		/********************************************************************/
-		public void RememberSettings()
+		public void WriteSettings()
 		{
 			pathSettings.StartScan = startScanTextBox.Text;
 			pathSettings.Modules = moduleTextBox.Text;
@@ -91,7 +102,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		/// Will store window specific settings
 		/// </summary>
 		/********************************************************************/
-		public void RememberWindowSettings()
+		public void WriteWindowSettings()
 		{
 		}
 
