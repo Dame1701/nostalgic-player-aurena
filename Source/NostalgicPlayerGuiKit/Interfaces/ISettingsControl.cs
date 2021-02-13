@@ -7,7 +7,6 @@
 /* All rights reserved.                                                       */
 /******************************************************************************/
 using System.Windows.Forms;
-using Polycode.NostalgicPlayer.Kit.Utility;
 
 namespace Polycode.NostalgicPlayer.GuiKit.Interfaces
 {
