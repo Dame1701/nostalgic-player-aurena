@@ -34,7 +34,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.HelpWindow
 			this.kryptonManager = new Krypton.Toolkit.KryptonManager(this.components);
 			this.controlResource = new Polycode.NostalgicPlayer.GuiKit.Designer.ControlResource();
 			this.label = new Krypton.Toolkit.KryptonLabel();
-			this.kryptonTextBox = new Krypton.Toolkit.KryptonTextBox();
+			this.urlTextBox = new Krypton.Toolkit.KryptonTextBox();
 			this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
 			((System.ComponentModel.ISupportInitialize)(this.controlResource)).BeginInit();
 			this.SuspendLayout();
@@ -54,19 +54,19 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.HelpWindow
 			this.label.Values.Text = "To read the documentation, open a browser and\r\nnavigate to the official webpage w" +
     "hich is:";
 			// 
-			// kryptonTextBox
+			// urlTextBox
 			// 
-			this.kryptonTextBox.Location = new System.Drawing.Point(25, 47);
-			this.kryptonTextBox.Name = "kryptonTextBox";
-			this.kryptonTextBox.ReadOnly = true;
-			this.controlResource.SetResourceKey(this.kryptonTextBox, "IDS_HELP_URL");
-			this.kryptonTextBox.Size = new System.Drawing.Size(221, 16);
-			this.kryptonTextBox.StateCommon.Back.Color1 = System.Drawing.SystemColors.Control;
-			this.kryptonTextBox.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.None;
-			this.kryptonTextBox.StateCommon.Content.Font = new System.Drawing.Font("Lucida Console", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.kryptonTextBox.StateCommon.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Inherit;
-			this.kryptonTextBox.TabIndex = 1;
-			this.kryptonTextBox.Text = "https://www.nostalgicplayer.dk";
+			this.urlTextBox.Location = new System.Drawing.Point(25, 47);
+			this.urlTextBox.Name = "urlTextBox";
+			this.urlTextBox.ReadOnly = true;
+			this.controlResource.SetResourceKey(this.urlTextBox, "IDS_HELP_URL");
+			this.urlTextBox.Size = new System.Drawing.Size(221, 16);
+			this.urlTextBox.StateCommon.Back.Color1 = System.Drawing.SystemColors.Control;
+			this.urlTextBox.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.None;
+			this.urlTextBox.StateCommon.Content.Font = new System.Drawing.Font("Lucida Console", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.urlTextBox.StateCommon.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Inherit;
+			this.urlTextBox.TabIndex = 1;
+			this.urlTextBox.Text = "https://www.nostalgicplayer.dk";
 			// 
 			// kryptonButton1
 			// 
@@ -83,7 +83,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.HelpWindow
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.ClientSize = new System.Drawing.Size(284, 122);
 			this.Controls.Add(this.kryptonButton1);
-			this.Controls.Add(this.kryptonTextBox);
+			this.Controls.Add(this.urlTextBox);
 			this.Controls.Add(this.label);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -104,7 +104,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.HelpWindow
 		private Krypton.Toolkit.KryptonManager kryptonManager;
 		private GuiKit.Designer.ControlResource controlResource;
 		private Krypton.Toolkit.KryptonLabel label;
-		private Krypton.Toolkit.KryptonTextBox kryptonTextBox;
+		private Krypton.Toolkit.KryptonTextBox urlTextBox;
 		private Krypton.Toolkit.KryptonButton kryptonButton1;
 	}
 }

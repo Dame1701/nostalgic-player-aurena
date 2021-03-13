@@ -1,14 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿/******************************************************************************/
+/* This source, or parts thereof, may be used in any software as long the     */
+/* license of NostalgicPlayer is keep. See the LICENSE file for more          */
+/* information.                                                               */
+/*                                                                            */
+/* Copyright (C) 2021 by Polycode / NostalgicPlayer team.                     */
+/* All rights reserved.                                                       */
+/******************************************************************************/
 using Krypton.Toolkit;
-using Polycode.NostalgicPlayer.Client.GuiPlayer.Bases;
 
 namespace Polycode.NostalgicPlayer.Client.GuiPlayer.HelpWindow
 {
@@ -28,9 +26,6 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.HelpWindow
 
 			if (!DesignMode)
 			{
-				// Load window settings
-//				LoadWindowSettings("HelpWindow");
-
 				// Set the title of the window
 				Text = Resources.IDS_HELP_TITLE;
 			}
