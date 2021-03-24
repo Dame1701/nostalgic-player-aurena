@@ -17,7 +17,7 @@ using Polycode.NostalgicPlayer.Kit.Interfaces;
 namespace Polycode.NostalgicPlayer.Agent.Output.DiskSaver.Settings
 {
 	/// <summary>
-	/// This class tels about which agent that shows the settings
+	/// NostalgicPlayer GUI settings interface implementation
 	/// </summary>
 	public class DiskSaverGuiSettings : IAgentGuiSettings, IWantOutputAgents, IWantSampleConverterAgents
 	{
