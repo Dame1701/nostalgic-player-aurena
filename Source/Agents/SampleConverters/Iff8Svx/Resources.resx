@@ -151,13 +151,13 @@ This format is the primary sample format on the Amiga. It contains 8-bit samples
   <data name="IDS_IFF8SVX_NA" xml:space="preserve">
     <value>n/a</value>
   </data>
+  <data name="IDS_IFF8SVX_NAME" xml:space="preserve">
+    <value>IFF-8SVX</value>
+  </data>
   <data name="IDS_IFF8SVX_NAME_FIBONACCI" xml:space="preserve">
     <value>IFF-8SVX (Fibonacci)</value>
   </data>
   <data name="IDS_IFF8SVX_NAME_PCM" xml:space="preserve">
     <value>IFF-8SVX (PCM)</value>
-  </data>
-  <data name="IDS_NAME" xml:space="preserve">
-    <value>IFF-8SVX</value>
   </data>
 </root>

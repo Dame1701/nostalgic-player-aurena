@@ -41,7 +41,7 @@ namespace Polycode.NostalgicPlayer.Agent.SampleConverter.Iff8Svx
 		{
 			get
 			{
-				return Resources.IDS_NAME;
+				return Resources.IDS_IFF8SVX_NAME;
 			}
 		}
 
