@@ -31,13 +31,7 @@ namespace Polycode.NostalgicPlayer.Agent.SampleConverter.AudioIff
 		/// Returns the name of this agent
 		/// </summary>
 		/********************************************************************/
-		public override string Name
-		{
-			get
-			{
-				return Resources.IDS_AUDIOIFF_NAME;
-			}
-		}
+		public override string Name => Resources.IDS_AUDIOIFF_NAME;
 
 
 
