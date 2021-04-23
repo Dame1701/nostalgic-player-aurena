@@ -25,5 +25,11 @@ namespace Polycode.NostalgicPlayer.Kit.Interfaces
 		/// Convert the module and store the result in the stream given
 		/// </summary>
 		AgentResult Convert(PlayerFileInfo fileInfo, WriterStream writerStream, out string errorMessage);
+
+		/// <summary>
+		/// Return the original format. If it returns null or an empty
+		/// string, the agent name will be used
+		/// </summary>
+		string OriginalFormat { get; }
 	}
 }
