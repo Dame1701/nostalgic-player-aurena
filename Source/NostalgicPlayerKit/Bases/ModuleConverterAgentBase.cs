@@ -31,7 +31,7 @@ namespace Polycode.NostalgicPlayer.Kit.Bases
 		/// Convert the module and store the result in the stream given
 		/// </summary>
 		/********************************************************************/
-		public abstract AgentResult Convert(PlayerFileInfo fileInfo, WriterStream writerStream, out string errorMessage);
+		public abstract AgentResult Convert(PlayerFileInfo fileInfo, ConverterStream converterStream, out string errorMessage);
 
 
 
