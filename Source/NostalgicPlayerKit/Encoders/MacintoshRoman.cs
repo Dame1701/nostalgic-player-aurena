@@ -11,7 +11,7 @@ namespace Polycode.NostalgicPlayer.Kit.Encoders
 	/// <summary>
 	/// This class can decode the Macintosh Roman character set
 	/// </summary>
-	internal class MacintoshRoman : EncoderBase
+	public class MacintoshRoman : EncoderBase
 	{
 		/********************************************************************/
 		/// <summary>
