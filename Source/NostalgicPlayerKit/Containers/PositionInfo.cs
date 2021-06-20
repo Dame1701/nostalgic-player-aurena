@@ -20,7 +20,7 @@ namespace Polycode.NostalgicPlayer.Kit.Containers
 		/// Constructor (used by module players)
 		/// </summary>
 		/********************************************************************/
-		public PositionInfo(byte speed, ushort bpm, TimeSpan time, object extra)
+		public PositionInfo(byte speed, ushort bpm, TimeSpan time, object extra = null)
 		{
 			Speed = speed;
 			Bpm = bpm;
@@ -35,7 +35,7 @@ namespace Polycode.NostalgicPlayer.Kit.Containers
 		/// Constructor (used by sample players)
 		/// </summary>
 		/********************************************************************/
-		public PositionInfo(TimeSpan time, object extra)
+		public PositionInfo(TimeSpan time, object extra = null)
 		{
 			Time = time;
 			ExtraInfo = extra;
