@@ -94,7 +94,7 @@ namespace Polycode.NostalgicPlayer.Kit.Streams
 		/********************************************************************/
 		public override long Position
 		{
-			get => bufferStream.Position;
+			get => bufferIndex;
 
 			set => Seek(value, SeekOrigin.Begin);
 		}
