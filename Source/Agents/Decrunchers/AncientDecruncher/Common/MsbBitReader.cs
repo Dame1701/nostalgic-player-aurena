@@ -33,7 +33,7 @@ namespace Polycode.NostalgicPlayer.Agent.Decruncher.AncientDecruncher.Common
 
 		/********************************************************************/
 		/// <summary>
-		/// Constructor
+		/// Read the number of bits given as argument and return the number
 		/// </summary>
 		/********************************************************************/
 		public uint ReadBits8(uint count)
