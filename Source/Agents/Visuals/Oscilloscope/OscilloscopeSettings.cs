@@ -7,7 +7,10 @@
 /* All rights reserved.                                                       */
 /******************************************************************************/
 using System;
+using Microsoft.Extensions.DependencyInjection;
 using Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope.Display;
+using Polycode.NostalgicPlayer.Kit;
+using Polycode.NostalgicPlayer.Kit.Utility;
 
 namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 {
@@ -16,7 +19,7 @@ namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 	/// </summary>
 	internal class OscilloscopeSettings
 	{
-		private readonly Kit.Utility.Settings settings;
+		private readonly ISettings settings;
 
 		/********************************************************************/
 		/// <summary>
@@ -25,8 +28,8 @@ namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 		/********************************************************************/
 		public OscilloscopeSettings()
 		{
-			settings = new Kit.Utility.Settings("Oscilloscope");
-			settings.LoadSettings();
+			settings = DependencyInjection.GetDefaultProvider().GetService<ISettings>();
+			settings.LoadSettings("Oscilloscope");
 		}
 
 
@@ -36,7 +39,7 @@ namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 		/// Return the main settings object
 		/// </summary>
 		/********************************************************************/
-		public Kit.Utility.Settings Settings => settings;
+		public ISettings Settings => settings;
 
 
 
