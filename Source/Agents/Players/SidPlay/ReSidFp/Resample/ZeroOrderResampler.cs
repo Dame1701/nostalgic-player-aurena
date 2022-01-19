@@ -74,7 +74,7 @@ namespace Polycode.NostalgicPlayer.Agent.Player.SidPlay.ReSidFp.Resample
 		/// 
 		/// </summary>
 		/********************************************************************/
-		protected override int Output()
+		public override int Output()
 		{
 			return outputValue;
 		}
