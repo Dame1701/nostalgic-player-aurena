@@ -15,7 +15,11 @@ namespace Polycode.NostalgicPlayer.Agent.Player.SidPlay.LibSidPlayFp.C64
 	/// </summary>
 	internal sealed class C64Cpu : Mos6510
 	{
+		public delegate void TestHookHandler(uint_least16_t addr, uint8_t data);
+
 		private readonly C64Env env;
+
+		private TestHookHandler testHook;
 
 		/********************************************************************/
 		/// <summary>
@@ -25,6 +29,19 @@ namespace Polycode.NostalgicPlayer.Agent.Player.SidPlay.LibSidPlayFp.C64
 		public C64Cpu(C64Env env) : base(env.Scheduler())
 		{
 			this.env = env;
+			testHook = null;
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Set hook for VICE tests
+		/// </summary>
+		/********************************************************************/
+		public void SetTestHook(TestHookHandler handler)
+		{
+			testHook = handler;
 		}
 
 		#region Overrides
@@ -47,6 +64,9 @@ namespace Polycode.NostalgicPlayer.Agent.Player.SidPlay.LibSidPlayFp.C64
 		/********************************************************************/
 		protected override void CpuWrite(uint_least16_t addr, uint8_t data)
 		{
+			if (testHook != null)
+				testHook(addr, data);
+
 			env.CpuWrite(addr, data);
 		}
 		#endregion
