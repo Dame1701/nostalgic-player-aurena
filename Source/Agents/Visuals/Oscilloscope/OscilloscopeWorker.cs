@@ -21,6 +21,15 @@ namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 	{
 		private OscilloscopeControl userControl;
 
+		#region IAgentDisplay implementation
+		/********************************************************************/
+		/// <summary>
+		/// Return some flags telling how to set up the display window
+		/// </summary>
+		/********************************************************************/
+		public DisplayFlag Flags => DisplayFlag.None;
+		#endregion
+
 		#region IAgentGuiDisplay implementation
 		/********************************************************************/
 		/// <summary>
@@ -40,7 +49,7 @@ namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 		/// Initializes the visual
 		/// </summary>
 		/********************************************************************/
-		public void InitVisual(int channels)
+		public void InitVisual(int channels, int virtualChannels)
 		{
 		}
 
@@ -54,6 +63,17 @@ namespace Polycode.NostalgicPlayer.Agent.Visual.Oscilloscope
 		public void CleanupVisual()
 		{
 			userControl.CleanupVisual();
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Set the pause state
+		/// </summary>
+		/********************************************************************/
+		public void SetPauseState(bool paused)
+		{
 		}
 		#endregion
 
