@@ -26,7 +26,7 @@ namespace Polycode.NostalgicPlayer.Agent.SampleConverter.Flac.LibFlac.Flac.Conta
 		/// <summary>
 		/// Warmup samples to prime the predictor, length == order
 		/// </summary>
-		public Flac__int32[] Warnup = new Flac__int32[Constants.Flac__Max_Fixed_Order];
+		public Flac__int32[] Warmup = new Flac__int32[Constants.Flac__Max_Fixed_Order];
 
 		/// <summary>
 		/// The residual signal, length == (blocksize minus order) samples
