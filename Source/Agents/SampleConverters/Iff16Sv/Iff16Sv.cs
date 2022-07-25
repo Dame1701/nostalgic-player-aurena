@@ -70,7 +70,7 @@ namespace Polycode.NostalgicPlayer.Agent.SampleConverter.Iff16Sv
 			switch (format)
 			{
 				case Format.Pcm:
-					return new Iff16SvWorker_Pcm();
+					return new PcmFormat();
 			}
 
 			return null;
