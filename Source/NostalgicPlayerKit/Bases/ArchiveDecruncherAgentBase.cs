@@ -14,7 +14,18 @@ namespace Polycode.NostalgicPlayer.Kit.Bases
 	/// </summary>
 	public abstract class ArchiveDecruncherAgentBase : IArchiveDecruncherAgent
 	{
-		#region IFileDecruncherAgent implementation
+		#region IArchiveDecruncherAgent implementation
+		/********************************************************************/
+		/// <summary>
+		/// Returns the file extensions that identify this player
+		///
+		/// Has to be in lowercase
+		/// </summary>
+		/********************************************************************/
+		public abstract string[] FileExtensions { get; }
+
+
+
 		/********************************************************************/
 		/// <summary>
 		/// Test the file to see if it could be identified
