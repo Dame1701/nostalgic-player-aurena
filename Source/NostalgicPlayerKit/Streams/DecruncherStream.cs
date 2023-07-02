@@ -72,6 +72,6 @@ namespace Polycode.NostalgicPlayer.Kit.Streams
 		/// Return the size of the decrunched data
 		/// </summary>
 		/********************************************************************/
-		protected abstract int GetDecrunchedLength();
+		public abstract int GetDecrunchedLength();
 	}
 }
