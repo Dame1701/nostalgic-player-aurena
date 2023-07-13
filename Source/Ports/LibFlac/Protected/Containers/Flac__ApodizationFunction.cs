@@ -26,6 +26,7 @@ namespace Polycode.NostalgicPlayer.Ports.LibFlac.Protected.Containers
 		Tukey,
 		Partial_Tukey,
 		Punchout_Tukey,
+		Subdivide_Tukey,
 		Welch
 	}
 }
