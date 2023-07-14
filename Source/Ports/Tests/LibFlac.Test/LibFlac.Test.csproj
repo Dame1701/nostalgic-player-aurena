@@ -40,10 +40,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Framework\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Update="TestData\metadata.flac">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
