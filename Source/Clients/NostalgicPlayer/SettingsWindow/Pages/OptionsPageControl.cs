@@ -30,22 +30,6 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		public OptionsPageControl()
 		{
 			InitializeComponent();
-
-			// Add items to the combo controls
-			moduleErrorComboBox.Items.AddRange(new object[]
-			{
-				Resources.IDS_SETTINGS_OPTIONS_LOADING_MODULEERROR_SHOW,
-				Resources.IDS_SETTINGS_OPTIONS_LOADING_MODULEERROR_SKIP,
-				Resources.IDS_SETTINGS_OPTIONS_LOADING_MODULEERROR_SKIPREMOVE,
-				Resources.IDS_SETTINGS_OPTIONS_LOADING_MODULEERROR_STOP
-			});
-
-			moduleListEndComboBox.Items.AddRange(new object[]
-			{
-				Resources.IDS_SETTINGS_OPTIONS_PLAYING_MODULELISTEND_EJECT,
-				Resources.IDS_SETTINGS_OPTIONS_PLAYING_MODULELISTEND_JUMPTOSTART,
-				Resources.IDS_SETTINGS_OPTIONS_PLAYING_MODULELISTEND_LOOP
-			});
 		}
 
 		#region ISettingsPage implementation
@@ -98,18 +82,6 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 			scanFilesCheckBox.Checked = optionSettings.ScanFiles;
 			removeUnknownCheckBox.Checked = optionSettings.RemoveUnknownModules;
 			extractPlayingTimeCheckBox.Checked = optionSettings.ExtractPlayingTime;
-
-			// Loading
-			doubleBufferingCheckBox.Checked = optionSettings.DoubleBuffering;
-			doubleBufferingTrackBar.Value = optionSettings.DoubleBufferingEarlyLoad;
-
-			moduleErrorComboBox.SelectedIndex = (int)optionSettings.ModuleError;
-
-			// Playing
-			neverEndingCheckBox.Checked = optionSettings.NeverEnding;
-			neverEndingNumberTextBox.Text = optionSettings.NeverEndingTimeout.ToString();
-
-			moduleListEndComboBox.SelectedIndex = (int)optionSettings.ModuleListEnd;
 		}
 
 
@@ -150,18 +122,6 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 			optionSettings.ScanFiles = scanFilesCheckBox.Checked;
 			optionSettings.RemoveUnknownModules = removeUnknownCheckBox.Checked;
 			optionSettings.ExtractPlayingTime = extractPlayingTimeCheckBox.Checked;
-
-			// Loading
-			optionSettings.DoubleBuffering = doubleBufferingCheckBox.Checked;
-			optionSettings.DoubleBufferingEarlyLoad = doubleBufferingTrackBar.Value;
-
-			optionSettings.ModuleError = (OptionSettings.ModuleErrorAction)moduleErrorComboBox.SelectedIndex;
-
-			// Playing
-			optionSettings.NeverEnding = neverEndingCheckBox.Checked;
-			optionSettings.NeverEndingTimeout = int.Parse(neverEndingNumberTextBox.Text);
-
-			optionSettings.ModuleListEnd = (OptionSettings.ModuleListEndAction)moduleListEndComboBox.SelectedIndex;
 
 			mainWin.EnableUserInterfaceSettings();
 		}
@@ -245,30 +205,6 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.SettingsWindow.Pages
 		private void ScanFiles_CheckedChanged(object sender, EventArgs e)
 		{
 			scanFilesPanel.Enabled = scanFilesCheckBox.Checked;
-		}
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Is called when the user change the double buffering
-		/// </summary>
-		/********************************************************************/
-		private void DoubleBufferingCheckBox_CheckedChanged(object sender, EventArgs e)
-		{
-			doubleBufferingPanel.Enabled = doubleBufferingCheckBox.Checked;
-		}
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Is called when the user change the never ending
-		/// </summary>
-		/********************************************************************/
-		private void NeverEnding_CheckedChanged(object sender, EventArgs e)
-		{
-			neverEndingNumberTextBox.Enabled = neverEndingCheckBox.Checked;
 		}
 		#endregion
 	}
