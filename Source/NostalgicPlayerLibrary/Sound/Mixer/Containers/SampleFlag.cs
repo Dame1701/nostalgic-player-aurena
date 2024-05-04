@@ -15,14 +15,9 @@ namespace Polycode.NostalgicPlayer.PlayerLibrary.Sound.Mixer.Containers
 	{
 		None = 0,
 
-		// Sample format (loading and in-memory) flags
 		_16Bits = 0x0001,
 
-		// General playback flags
-		Loop = 0x0100,
 		Bidi = 0x0200,
-		Reverse = 0x0400,
-		ChangePosition = 0x1000,
-		Release = 0x2000
+		Reverse = 0x0400
 	}
 }
