@@ -15,6 +15,7 @@ namespace Polycode.NostalgicPlayer.Ports.LibXmp.Containers.Common
 		public Player_Data P = new Player_Data();
 		public Mixer_Data S = new Mixer_Data();
 		public Module_Data M = new Module_Data();
+		public Rng_State Rng = new Rng_State();
 		public Xmp_State State;
 	}
 }
