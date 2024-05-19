@@ -15,6 +15,6 @@ namespace Polycode.NostalgicPlayer.Agent.Player.Hippel.Containers
 		public byte VibratoSpeed;
 		public byte VibratoDepth;
 		public byte VibratoDelay;
-		public byte[] EnvelopeTable = new byte[64 - 5];
+		public byte[] EnvelopeTable;
 	}
 }
