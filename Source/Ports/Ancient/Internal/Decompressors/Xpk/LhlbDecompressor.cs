@@ -63,6 +63,9 @@ namespace Polycode.NostalgicPlayer.Ports.Ancient.Internal.Decompressors.Xpk
 		/********************************************************************/
 		public override void DecompressImpl(Buffer rawData, List<Buffer> previousBuffers)
 		{
+			//
+			// If this code is changed, remember to change LhLibraryDecompressor as well
+			//
 			ForwardInputStream inputStream = new ForwardInputStream(packedData, 0, packedData.Size());
 			MsbBitReader bitReader = new MsbBitReader(inputStream);
 
