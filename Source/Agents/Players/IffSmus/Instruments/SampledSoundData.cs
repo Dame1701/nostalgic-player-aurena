@@ -10,7 +10,6 @@ namespace Polycode.NostalgicPlayer.Agent.Player.IffSmus.Instruments
 	/// </summary>
 	internal class SampledSoundData
 	{
-		public string SampleName;
 		public ushort Volume;
 
 		public ushort[] EnvelopeLevels = new ushort[4];
@@ -20,11 +19,6 @@ namespace Polycode.NostalgicPlayer.Agent.Player.IffSmus.Instruments
 		public ushort VibratoSpeed;
 		public ushort VibratoDelay;
 
-		// Information from sample file
-		public ushort LengthOfOctaveOne;
-		public ushort LoopLengthOfOctaveOne;
-		public byte StartOctave;
-		public byte EndOctave;
-		public sbyte[] SampleData;
+		public SampledSoundSampleData SampleData;
 	}
 }
