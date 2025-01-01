@@ -10,7 +10,7 @@ namespace Polycode.NostalgicPlayer.Ports.LibOgg.Containers
 	/// <summary>
 	/// 
 	/// </summary>
-	internal class OggPack_Buffer
+	public class OggPack_Buffer
 	{
 		/// <summary></summary>
 		public c_long EndByte;
