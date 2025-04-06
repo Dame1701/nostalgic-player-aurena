@@ -16,7 +16,7 @@ namespace Polycode.NostalgicPlayer.Ports.LibOpus
 	/// </summary>
 	public class OpusDecoder : IDeepCloneable<OpusDecoder>
 	{
-		private OpusDecoderInternal opusDecoder;
+		internal OpusDecoderInternal opusDecoder;
 
 		/********************************************************************/
 		/// <summary>

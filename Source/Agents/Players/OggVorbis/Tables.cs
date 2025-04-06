@@ -17,7 +17,7 @@ namespace Polycode.NostalgicPlayer.Agent.Player.OggVorbis
 		/// Channel to speaker mapping
 		/// </summary>
 		/********************************************************************/
-		public static SpeakerFlag[] ChannelToSpeaker =
+		public static readonly SpeakerFlag[] ChannelToSpeaker =
 		[
 			SpeakerFlag.FrontCenter,
 			SpeakerFlag.FrontLeft | SpeakerFlag.FrontRight,
@@ -36,7 +36,7 @@ namespace Polycode.NostalgicPlayer.Agent.Player.OggVorbis
 		/// Map input channel to output channel
 		/// </summary>
 		/********************************************************************/
-		public static int[][] InputToOutput =
+		public static readonly int[][] InputToOutput =
 		[
 			[ 0 ],
 			[ 0, 1 ],
