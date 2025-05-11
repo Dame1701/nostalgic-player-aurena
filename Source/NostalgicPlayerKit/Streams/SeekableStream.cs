@@ -16,6 +16,7 @@ namespace Polycode.NostalgicPlayer.Kit.Streams
 	{
 		private readonly Stream wrapperStream;
 		private readonly bool leaveStreamOpen;
+		private readonly long streamLength;
 
 		private readonly MemoryStream bufferStream;
 		private int bufferIndex;
@@ -25,10 +26,22 @@ namespace Polycode.NostalgicPlayer.Kit.Streams
 		/// Constructor
 		/// </summary>
 		/********************************************************************/
-		public SeekableStream(Stream wrapperStream, bool leaveOpen)
+		public SeekableStream(Stream wrapperStream, bool leaveOpen) : this(wrapperStream, leaveOpen, -1)
+		{
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Constructor
+		/// </summary>
+		/********************************************************************/
+		public SeekableStream(Stream wrapperStream, bool leaveOpen, long wrapperStreamLength)
 		{
 			this.wrapperStream = wrapperStream;
 			leaveStreamOpen = leaveOpen;
+			streamLength = wrapperStreamLength;
 
 			bufferStream = new MemoryStream();
 			bufferIndex = 0;
@@ -84,7 +97,7 @@ namespace Polycode.NostalgicPlayer.Kit.Streams
 		/// Return the length of the data
 		/// </summary>
 		/********************************************************************/
-		public override long Length => wrapperStream.Length;
+		public override long Length => streamLength == -1 ? wrapperStream.Length : streamLength;
 
 
 
