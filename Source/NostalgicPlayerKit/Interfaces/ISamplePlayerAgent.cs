@@ -12,7 +12,7 @@ namespace Polycode.NostalgicPlayer.Kit.Interfaces
 	/// <summary>
 	/// Agents of this type can play samples
 	/// </summary>
-	public interface ISamplePlayerAgent : IPlayerAgent
+	public interface ISamplePlayerAgent : IPlayerAgent, ISampleAgent
 	{
 		/// <summary>
 		/// Return some flags telling what the player supports
@@ -43,29 +43,5 @@ namespace Polycode.NostalgicPlayer.Kit.Interfaces
 		/// Cleanup the current song
 		/// </summary>
 		void CleanupSound();
-
-		/// <summary>
-		/// Will load and decode a data block and store it in the buffer
-		/// given
-		/// </summary>
-		int LoadDataBlock(int[][] outputBuffer, int countInFrames);
-
-		/// <summary>
-		/// Return which speakers the player uses.
-		/// 
-		/// Note that the outputBuffer in LoadDataBlock match the defined
-		/// order in SpeakerFlag enum
-		/// </summary>
-		SpeakerFlag SpeakerFlags { get; }
-
-		/// <summary>
-		/// Return the number of channels the sample uses
-		/// </summary>
-		int ChannelCount { get; }
-
-		/// <summary>
-		/// Return the frequency the sample is stored with
-		/// </summary>
-		int Frequency { get; }
 	}
 }

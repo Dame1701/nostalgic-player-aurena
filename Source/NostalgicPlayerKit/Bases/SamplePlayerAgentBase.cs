@@ -20,12 +20,22 @@ namespace Polycode.NostalgicPlayer.Kit.Bases
 		/// </summary>
 		protected ModuleStream modStream;
 
+		#region ISamplePlayerAgent implementation
 		/********************************************************************/
 		/// <summary>
 		/// Return some flags telling what the player supports
 		/// </summary>
 		/********************************************************************/
 		public virtual SamplePlayerSupportFlag SupportFlags => SamplePlayerSupportFlag.None;
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Will load the header information from the file
+		/// </summary>
+		/********************************************************************/
+		public abstract AgentResult LoadHeaderInfo(ModuleStream moduleStream, out string errorMessage);
 
 
 
@@ -79,18 +89,9 @@ namespace Polycode.NostalgicPlayer.Kit.Bases
 		public virtual void CleanupSound()
 		{
 		}
+		#endregion
 
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Will load the header information from the file
-		/// </summary>
-		/********************************************************************/
-		public abstract AgentResult LoadHeaderInfo(ModuleStream moduleStream, out string errorMessage);
-
-
-
+		#region ISampleAgent implementation
 		/********************************************************************/
 		/// <summary>
 		/// Will load and decode a data block and store it in the buffer
@@ -128,5 +129,6 @@ namespace Polycode.NostalgicPlayer.Kit.Bases
 		/// </summary>
 		/********************************************************************/
 		public abstract int Frequency { get; }
+		#endregion
 	}
 }
