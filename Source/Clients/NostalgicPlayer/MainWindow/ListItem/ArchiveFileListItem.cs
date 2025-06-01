@@ -5,6 +5,8 @@
 /******************************************************************************/
 using System.IO;
 using Polycode.NostalgicPlayer.Kit.Utility;
+using Polycode.NostalgicPlayer.PlayerLibrary.Agent;
+using Polycode.NostalgicPlayer.PlayerLibrary.Loaders;
 
 namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 {
@@ -20,7 +22,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 		/********************************************************************/
 		public ArchiveFileListItem(string fullArchivePath)
 		{
-			FullPath = fullArchivePath;
+			Source = fullArchivePath;
 		}
 
 		#region IModuleListItem implementation
@@ -29,7 +31,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 		/// Return the name which is shown in the list
 		/// </summary>
 		/********************************************************************/
-		public string DisplayName => Path.GetFileName(ArchivePath.GetEntryName(FullPath));
+		public string DisplayName => Path.GetFileName(ArchivePath.GetEntryName(Source));
 
 
 
@@ -38,9 +40,21 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.MainWindow.ListItem
 		/// Return the full path to the file
 		/// </summary>
 		/********************************************************************/
-		public string FullPath
+		public string Source
 		{
 			get;
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Create the loader to use to load this item
+		/// </summary>
+		/********************************************************************/
+		public LoaderBase CreateLoader(Manager agentManager)
+		{
+			return new Loader(agentManager);
 		}
 		#endregion
 	}
