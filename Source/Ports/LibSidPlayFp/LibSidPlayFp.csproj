@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\NostalgicPlayer.Kit\NostalgicPlayer.Kit.csproj" />
-    <ProjectReference Include="..\ReSidFp\ReSidFp.csproj" />
+    <ProjectReference Include="..\LibReSidFp\LibReSidFp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

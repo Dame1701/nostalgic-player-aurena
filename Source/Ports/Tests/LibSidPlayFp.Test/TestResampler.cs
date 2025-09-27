@@ -4,7 +4,7 @@
 /* information.                                                               */
 /******************************************************************************/
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Polycode.NostalgicPlayer.Ports.ReSidFp.Resample;
+using Polycode.NostalgicPlayer.Ports.LibReSidFp.Resample;
 
 namespace Polycode.NostalgicPlayer.Ports.Tests.LibSidPlayFp.Test
 {
