@@ -245,8 +245,6 @@ namespace Polycode.NostalgicPlayer.Agent.Player.OggVorbis
 			if (!base.InitSound(out errorMessage))
 				return false;
 
-			errorMessage = string.Empty;
-
 			VorbisInfo info = vorbisFile.Ov_Info(0);
 			bitRate = (int)(info.bitrate_nominal / 1000);
 
