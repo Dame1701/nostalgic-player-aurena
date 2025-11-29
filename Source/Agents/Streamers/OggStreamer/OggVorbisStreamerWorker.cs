@@ -7,7 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Polycode.NostalgicPlayer.Agent.Streamer.OggStreamer.Containers;
-using Polycode.NostalgicPlayer.Kit.Bases;
 using Polycode.NostalgicPlayer.Kit.C;
 using Polycode.NostalgicPlayer.Kit.Containers;
 using Polycode.NostalgicPlayer.Kit.Interfaces;
@@ -21,24 +20,9 @@ namespace Polycode.NostalgicPlayer.Agent.Streamer.OggStreamer
 	/// <summary>
 	/// Main worker class
 	/// </summary>
-	internal class OggVorbisStreamerWorker : StreamerAgentBase
+	internal class OggVorbisStreamerWorker : StreamerBase
 	{
 		private VorbisFile vorbisFile;
-
-		private int channels;
-		private int frequency;
-
-		private TagInformation currentTagInfo;
-		private int bitRate;
-
-		private const int InfoTrackNumberLine = 0;
-		private const int InfoAlbumLine = 1;
-		private const int InfoGenreLine = 2;
-		private const int InfoOrganizationLine = 3;
-		private const int InfoCopyrightLine = 4;
-		private const int InfoDescriptionLine = 5;
-		private const int InfoVendorLine = 6;
-		private const int InfoBitRateLine = 7;
 
 		#region Identify
 		/********************************************************************/
@@ -107,7 +91,8 @@ namespace Polycode.NostalgicPlayer.Agent.Streamer.OggStreamer
 			}
 
 			// Get meta data
-			currentTagInfo = RetrieveTagInfo();
+			TagInformation tagInfo = RetrieveTagInfo();
+			UpdateTagInformation(tagInfo);
 
 			return true;
 		}
@@ -128,24 +113,6 @@ namespace Polycode.NostalgicPlayer.Agent.Streamer.OggStreamer
 			}
 
 			base.CleanupPlayer();
-		}
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Initializes the player to start the sample from start
-		/// </summary>
-		/********************************************************************/
-		public override bool InitSound(out string errorMessage)
-		{
-			if (!base.InitSound(out errorMessage))
-				return false;
-
-			VorbisInfo info = vorbisFile.Ov_Info(0);
-			bitRate = (int)(info.bitrate_nominal / 1000);
-
-			return true;
 		}
 		#endregion
 
@@ -172,184 +139,13 @@ namespace Polycode.NostalgicPlayer.Agent.Streamer.OggStreamer
 
 			// Has the bit rate changed
 			int newBitRate = (int)vorbisFile.Ov_Bitrate_Instant();
-			if (newBitRate > 0)
-			{
-				newBitRate /= 1000;
-
-				if (newBitRate != bitRate)
-				{
-					bitRate = newBitRate;
-
-					OnModuleInfoChanged(InfoBitRateLine, bitRate.ToString());
-				}
-			}
+			UpdateBitRate(newBitRate);
 
 			// Has the meta information changed
 			TagInformation tagInfo = RetrieveTagInfo();
-
-			if (tagInfo.SongName != currentTagInfo.SongName)
-				OnModuleInfoChanged(ModuleInfoChanged.ModuleNameChanged, tagInfo.SongName);
-
-			if (tagInfo.Artist != currentTagInfo.Artist)
-				OnModuleInfoChanged(ModuleInfoChanged.AuthorChanged, tagInfo.Artist);
-
-			if (tagInfo.TrackNum != currentTagInfo.TrackNum)
-				OnModuleInfoChanged(InfoTrackNumberLine, tagInfo.TrackNum);
-
-			if (tagInfo.Album != currentTagInfo.Album)
-				OnModuleInfoChanged(InfoAlbumLine, tagInfo.Album);
-
-			if (tagInfo.Genre != currentTagInfo.Genre)
-				OnModuleInfoChanged(InfoGenreLine, tagInfo.Genre);
-
-			if (tagInfo.Organization != currentTagInfo.Organization)
-				OnModuleInfoChanged(InfoOrganizationLine, tagInfo.Organization);
-
-			if (tagInfo.Copyright != currentTagInfo.Copyright)
-				OnModuleInfoChanged(InfoCopyrightLine, tagInfo.Copyright);
-
-			if (tagInfo.Description != currentTagInfo.Description)
-				OnModuleInfoChanged(InfoDescriptionLine, tagInfo.Description);
-
-			if (tagInfo.Vendor != currentTagInfo.Vendor)
-				OnModuleInfoChanged(InfoVendorLine, tagInfo.Vendor);
-
-			currentTagInfo = tagInfo;
+			UpdateTagInformation(tagInfo);
 
 			return filledInFrames;
-		}
-		#endregion
-
-		#region Information
-		/********************************************************************/
-		/// <summary>
-		/// Return the title
-		/// </summary>
-		/********************************************************************/
-		public override string Title => currentTagInfo.SongName;
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Return the name of the author
-		/// </summary>
-		/********************************************************************/
-		public override string Author => currentTagInfo.Artist;
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Return the number of channels the sample uses
-		/// </summary>
-		/********************************************************************/
-		public override int ChannelCount => channels;
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Return the frequency the sample is stored with
-		/// </summary>
-		/********************************************************************/
-		public override int Frequency => frequency;
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Returns the description and value on the line given. If the line
-		/// is out of range, false is returned
-		/// </summary>
-		/********************************************************************/
-		public override bool GetInformationString(int line, out string description, out string value)
-		{
-			// Find out which line to take
-			switch (line)
-			{
-				// Track number
-				case 0:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE0;
-					value = currentTagInfo.TrackNum;
-					break;
-				}
-
-				// Album
-				case 1:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE1;
-					value = currentTagInfo.Album;
-					break;
-				}
-
-				// Genre
-				case 2:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE2;
-					value = currentTagInfo.Genre;
-					break;
-				}
-
-				// Organization
-				case 3:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE3;
-					value = currentTagInfo.Organization;
-					break;
-				}
-
-				// Copyright
-				case 4:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE4;
-					value = currentTagInfo.Copyright;
-					break;
-				}
-
-				// Description
-				case 5:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE5;
-					value = currentTagInfo.Description;
-					break;
-				}
-
-				// Vendor
-				case 6:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE6;
-					value = currentTagInfo.Vendor;
-					break;
-				}
-
-				// Bit rate
-				case 7:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE7;
-					value = bitRate.ToString();
-					break;
-				}
-
-				// Frequency
-				case 8:
-				{
-					description = Resources.IDS_OGG_INFODESCLINE8;
-					value = frequency.ToString();
-					break;
-				}
-
-				default:
-				{
-					description = null;
-					value = null;
-
-					return false;
-				}
-			}
-
-			return true;
 		}
 		#endregion
 
