@@ -14,7 +14,7 @@ namespace Polycode.NostalgicPlayer.Logic.Composition
 	{
 		/********************************************************************/
 		/// <summary>
-		/// 
+		/// Register all client logic specific classes into the container
 		/// </summary>
 		/********************************************************************/
 		public static void RegisterLogic(this Container container)
