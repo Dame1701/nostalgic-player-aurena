@@ -3,6 +3,7 @@
 /* license of NostalgicPlayer is keep. See the LICENSE file for more          */
 /* information.                                                               */
 /******************************************************************************/
+using Polycode.NostalgicPlayer.External.Composition;
 using Polycode.NostalgicPlayer.Library.Application;
 using Polycode.NostalgicPlayer.Logic.Composition;
 using Polycode.NostalgicPlayer.Platform.Composition;
@@ -23,6 +24,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.Composition
 		public static void Register(Container container)
 		{
 			container.RegisterLogic();
+			container.RegisterExternal();
 			container.RegisterPlatform();
 
 			container.RegisterSingleton<IApplicationHost, SingleInstanceApplication>();
