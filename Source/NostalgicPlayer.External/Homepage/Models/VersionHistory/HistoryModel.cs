@@ -18,6 +18,6 @@ namespace Polycode.NostalgicPlayer.External.Homepage.Models.VersionHistory
 		/// <summary>
 		/// 
 		/// </summary>
-		public string[] Bullets { get; set; }
+		public HistoryBulletModel[] Bullets { get; set; }
 	}
 }
