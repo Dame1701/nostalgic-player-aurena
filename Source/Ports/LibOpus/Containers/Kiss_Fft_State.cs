@@ -13,7 +13,7 @@ namespace Polycode.NostalgicPlayer.Ports.LibOpus.Containers
 	internal class Kiss_Fft_State
 	{
 		public c_int nfft;
-		public opus_val16 scale;
+		public celt_coef scale;
 		public c_int shift;
 		public opus_int16[] factors = new opus_int16[2 * Constants.MaxFactors];
 		public CPointer<opus_int16> bitrev;
