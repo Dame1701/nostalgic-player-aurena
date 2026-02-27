@@ -3,8 +3,8 @@
 /* license of NostalgicPlayer is keep. See the LICENSE file for more          */
 /* information.                                                               */
 /******************************************************************************/
-using Polycode.NostalgicPlayer.External.Homepage.Clients;
-using Polycode.NostalgicPlayer.External.Homepage.Interfaces;
+using Polycode.NostalgicPlayer.External.Audius;
+using Polycode.NostalgicPlayer.External.Homepage;
 using SimpleInjector;
 
 namespace Polycode.NostalgicPlayer.External.Composition
@@ -21,19 +21,8 @@ namespace Polycode.NostalgicPlayer.External.Composition
 		/********************************************************************/
 		public static void RegisterExternal(this Container container)
 		{
-			RegisterHomepage(container);
-		}
-
-
-
-		/********************************************************************/
-		/// <summary>
-		/// Register all homepage
-		/// </summary>
-		/********************************************************************/
-		private static void RegisterHomepage(Container container)
-		{
-			container.Register<IVersionHistoryClient, VersionHistoryClient>();
+			container.RegisterSingleton<IAudiusClientFactory, AudiusClientFactory>();
+			container.RegisterSingleton<IHomepageClientFactory, HomepageClientFactory>();
 		}
 	}
 }
