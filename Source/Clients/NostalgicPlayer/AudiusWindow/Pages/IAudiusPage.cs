@@ -3,7 +3,7 @@
 /* license of NostalgicPlayer is keep. See the LICENSE file for more          */
 /* information.                                                               */
 /******************************************************************************/
-using Polycode.NostalgicPlayer.External;
+using Polycode.NostalgicPlayer.External.Download;
 
 namespace Polycode.NostalgicPlayer.Client.GuiPlayer.AudiusWindow.Pages
 {
@@ -15,7 +15,7 @@ namespace Polycode.NostalgicPlayer.Client.GuiPlayer.AudiusWindow.Pages
 		/// <summary>
 		/// Will initialize the control
 		/// </summary>
-		void Initialize(IAudiusWindowApi audiusWindow, PictureDownloader downloader, string id);
+		void Initialize(IAudiusWindowApi audiusWindow, IPictureDownloader downloader, string id);
 
 		/// <summary>
 		/// Will refresh the page with new data
