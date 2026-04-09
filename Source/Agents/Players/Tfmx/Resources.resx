@@ -122,34 +122,37 @@
 
 7 voices player is created by both Chris and Jochen Hippel, because Jochen had written a great mixer routine on the Amiga. Later on, a tool was created on the Amiga to merge the two files TFMX have (the .mdat and .smpl files) together in one file. NostalgicPlayer can also play these standalone files.
 
-The player is based on Jonathan H. Pickard player routine on Linux.</value>
+The player using libTfmxAudioDecoder written by Michael Schwendt .</value>
   </data>
   <data name="IDS_TFMX_DESCRIPTION_AGENT1" xml:space="preserve">
-    <value>Original player by Chris Hülsbeck.
-Converted to C by Jonathan H. Pickard and some fixes by Per Lindén.
-Converted to C# and some extra fixes by Thomas Neumann.
+    <value>Original player on the Amiga by Chris Hülsbeck.
+C player created by Michael Schwendt.
+Converted to C# by Thomas Neumann.
 
 This is the first version of the format and only a few modules exists in this format. The player can play both one and two file formats.</value>
   </data>
   <data name="IDS_TFMX_DESCRIPTION_AGENT2" xml:space="preserve">
-    <value>Original player by Chris Hülsbeck.
-Converted to C by Jonathan H. Pickard and some fixes by Per Lindén.
-Converted to C# and some extra fixes by Thomas Neumann.
+    <value>Original player on the Amiga by Chris Hülsbeck.
+C player created by Michael Schwendt.
+Converted to C# by Thomas Neumann.
 
 Most of Chris Hülsbeck music is made with this version. It is still 4 voices modules. The player can play both one and two file formats.</value>
   </data>
   <data name="IDS_TFMX_DESCRIPTION_AGENT3" xml:space="preserve">
-    <value>Original player by Chris Hülsbeck and Jochen Hippel.
-Converted to C by Jonathan H. Pickard and some fixes by Per Lindén.
-Converted to C# and some extra fixes by Thomas Neumann.
+    <value>Original player on the Amiga by Chris Hülsbeck.
+C player created by Michael Schwendt.
+Converted to C# by Thomas Neumann.
 
 This is the 7 voices version of this format. Chris used Jochen Hippel mixer, because Jochen had written a great mixer routine on the Amiga. The player can play both one and two file formats.</value>
   </data>
-  <data name="IDS_TFMX_ERR_LOADING_HEADER" xml:space="preserve">
-    <value>Can't read the module header</value>
+  <data name="IDS_TFMX_ERR_LOADING" xml:space="preserve">
+    <value>Can't read the module</value>
   </data>
   <data name="IDS_TFMX_ERR_LOADING_SAMPLE" xml:space="preserve">
     <value>Can't read the module samples</value>
+  </data>
+  <data name="IDS_TFMX_ERR_VOICE_COUNT" xml:space="preserve">
+    <value>Number of voices do not match</value>
   </data>
   <data name="IDS_TFMX_INFODESCLINE0" xml:space="preserve">
     <value>Number of positions:</value>
@@ -158,19 +161,16 @@ This is the 7 voices version of this format. Chris used Jochen Hippel mixer, bec
     <value>Used tracks:</value>
   </data>
   <data name="IDS_TFMX_INFODESCLINE2" xml:space="preserve">
-    <value>Used macros:</value>
-  </data>
-  <data name="IDS_TFMX_INFODESCLINE3" xml:space="preserve">
     <value>Playing position:</value>
   </data>
-  <data name="IDS_TFMX_INFODESCLINE4" xml:space="preserve">
+  <data name="IDS_TFMX_INFODESCLINE3" xml:space="preserve">
     <value>Playing tracks:</value>
   </data>
-  <data name="IDS_TFMX_INFODESCLINE5" xml:space="preserve">
+  <data name="IDS_TFMX_INFODESCLINE4" xml:space="preserve">
     <value>Current speed:</value>
   </data>
-  <data name="IDS_TFMX_INFODESCLINE6" xml:space="preserve">
-    <value>Current tempo (BPM):</value>
+  <data name="IDS_TFMX_INFODESCLINE5" xml:space="preserve">
+    <value>Current tempo (Hz):</value>
   </data>
   <data name="IDS_TFMX_NAME" xml:space="preserve">
     <value>TFMX</value>
