@@ -11,13 +11,13 @@ namespace Polycode.NostalgicPlayer.Library.Loaders
 	public interface ILoaderFactory
 	{
 		/// <summary>
-		/// Create new instance of the normal loader
+		/// Get normal loader instance
 		/// </summary>
-		Loader CreateLoader();
+		Loader GetLoader();
 
 		/// <summary>
-		/// Create new instance of the stream loader
+		/// Get stream loader instance
 		/// </summary>
-		StreamLoader CreateStreamLoader();
+		StreamLoader GetStreamLoader();
 	}
 }
