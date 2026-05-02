@@ -24,5 +24,10 @@ namespace Polycode.NostalgicPlayer.Ports.FFmpeg.LibAvCodec.Containers
 		/// 
 		/// </summary>
 		public const c_int Min_Cache_Bits = 25;
+
+		/// <summary>
+		/// 
+		/// </summary>
+		public const c_int Buf_Bits = 64;
 	}
 }
