@@ -353,6 +353,20 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp
 
 		/********************************************************************/
 		/// <summary>
+		/// Enable/disable silent clocking on all installed SID chips, so the
+		/// emulation can be fast-forwarded without producing audio
+		/// </summary>
+		/********************************************************************/
+		public void Silent(bool enable)
+		{
+			foreach (SidEmu s in chips)
+				s.Silent(enable);
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
 		/// Get the buffer pointers for each of the installed SID chips
 		/// </summary>
 		/********************************************************************/

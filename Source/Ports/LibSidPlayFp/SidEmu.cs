@@ -32,6 +32,12 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp
 		protected bool status = true;
 		private bool isLocked = false;
 
+		/// <summary>
+		/// When set, Clock() advances the chip silently (no audio output) so the
+		/// player can fast-forward cheaply. See <see cref="Silent"/>
+		/// </summary>
+		protected bool isSilent = false;
+
 		private bool isFilterDisabled = false;
 
 		// Flags for muted voices
@@ -59,6 +65,21 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp
 		/// </summary>
 		/********************************************************************/
 		public abstract void Clock();
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Enable/disable silent clocking. While enabled, Clock() advances the
+		/// chip without synthesising audio, for cheap fast-forwarding. Only the
+		/// state that affects OSC3/ENV3 read-back is kept current, so do not mix
+		/// silent and audio-producing clocking within a single rendered chunk
+		/// </summary>
+		/********************************************************************/
+		public void Silent(bool enable)
+		{
+			isSilent = enable;
+		}
 
 
 

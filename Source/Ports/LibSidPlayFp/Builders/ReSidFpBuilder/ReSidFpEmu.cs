@@ -131,7 +131,11 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp.Builders.ReSidFpBuilder
 		{
 			event_clock_t cycles = eventScheduler.GetTime(EventScheduler.event_phase_t.EVENT_CLOCK_PHI1) - accessClk;
 			accessClk += cycles;
-			bufferPos += sid.Clock((uint)cycles, buffer, bufferPos);
+
+			if (isSilent)
+				sid.ClockSilent((uint)cycles);
+			else
+				bufferPos += sid.Clock((uint)cycles, buffer, bufferPos);
 		}
 
 

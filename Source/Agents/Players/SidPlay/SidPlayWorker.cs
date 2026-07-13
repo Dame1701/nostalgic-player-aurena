@@ -24,7 +24,7 @@ namespace Polycode.NostalgicPlayer.Agent.Player.SidPlay
 	/// <summary>
 	/// Main worker class
 	/// </summary>
-	internal class SidPlayWorker : ModulePlayerAgentBase, IDuration, IAgentSettingsRegistrar
+	internal class SidPlayWorker : ModulePlayerAgentBase, IDuration, IAgentSettingsRegistrar, ISilentSeek
 	{
 		private const int BufferSize = 512;
 		private const int ClockCyclesToPlay = 5000;
@@ -522,6 +522,40 @@ namespace Polycode.NostalgicPlayer.Agent.Player.SidPlay
 
 			channel = VirtualChannels[1];
 			channel.PlayBuffer(rightOutputBuffer, 0, BufferSize, PlayBufferFlag._16Bit);
+		}
+		#endregion
+
+		#region ISilentSeek implementation
+		/********************************************************************/
+		/// <summary>
+		/// Fast-forward the emulation to the given position without producing
+		/// audio. SID has no random access, so seeking means running the C64
+		/// forward to the target; clocking the SID silently along the way skips
+		/// the expensive filter and resampler work that would only be discarded
+		/// </summary>
+		/********************************************************************/
+		public void SeekSilent(TimeSpan position)
+		{
+			if (engine == null)
+				return;
+
+			uint targetMs = (uint)position.TotalMilliseconds;
+
+			engine.Silent(true);
+			try
+			{
+				// engine.Play advances the C64 (and so engine time) by the requested cycles; with the
+				// SID chips silent it produces no samples. Loop until the emulation reaches the target.
+				while (engine.TimeMs() < targetMs)
+				{
+					if (engine.Play(ClockCyclesToPlay) < 0)
+						break;
+				}
+			}
+			finally
+			{
+				engine.Silent(false);
+			}
 		}
 		#endregion
 

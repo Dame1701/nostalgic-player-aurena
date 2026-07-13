@@ -90,6 +90,19 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp.SidPlayFp
 
 		/********************************************************************/
 		/// <summary>
+		/// Enable/disable silent clocking, so Play() advances the emulation
+		/// without producing audio (for cheap fast-forwarding)
+		/// </summary>
+		/********************************************************************/
+		public void Silent(bool enable)
+		{
+			sidPlayer.Silent(enable);
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
 		/// Reinitialize the engine
 		/// </summary>
 		/********************************************************************/
@@ -133,6 +146,18 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp.SidPlayFp
 		public uint_least32_t Time()
 		{
 			return sidPlayer.TimeMs() / 1000;
+		}
+
+
+
+		/********************************************************************/
+		/// <summary>
+		/// Get the current playing time in milliseconds
+		/// </summary>
+		/********************************************************************/
+		public uint_least32_t TimeMs()
+		{
+			return sidPlayer.TimeMs();
 		}
 
 
