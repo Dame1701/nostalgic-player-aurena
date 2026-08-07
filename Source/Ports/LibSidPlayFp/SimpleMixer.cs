@@ -88,6 +88,16 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp
 		/********************************************************************/
 		public uint DoMix(short[] buffer, uint samples)
 		{
+			// A single Player.Play can hand us more samples than the chips' fixed (20 ms) buffers hold when an
+			// accumulated cycle delta makes a chip emit a burst. Clamp to what the input buffers and the output
+			// can safely supply rather than indexing past them — an unchecked write here terminated the whole
+			// host app (IndexOutOfRangeException, Ninja.sid, 2026-08-07). Worst case is a dropped-sample glitch.
+			foreach (short[] buf in buffers)
+				samples = System.Math.Min(samples, (uint)buf.Length);
+
+			if (mix.Count > 0)
+				samples = System.Math.Min(samples, (uint)(buffer.Length / mix.Count));
+
 			uint j = 0;
 
 			for (uint i = 0; i < samples; i++)
