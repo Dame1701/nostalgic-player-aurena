@@ -79,48 +79,37 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp.C64
 			OLD_4485
 		}
 
-		private class model_data_t
+		private class model_data_t(double colorBurst, double divider, double powerFreq, Mos656x.model_t vicModel)
 		{
-			public model_data_t(double colorBurst, double divider, double powerFreq, Mos656x.model_t vicModel)
-			{
-				this.colorBurst = colorBurst;
-				this.divider = divider;
-				this.powerFreq = powerFreq;
-				this.vicModel = vicModel;
-			}
 
 			/// <summary>
 			/// Colorburst frequency in Hertz
 			/// </summary>
-			public double colorBurst;
+			public double colorBurst = colorBurst;
 
 			/// <summary>
 			/// Clock frequency divider
 			/// </summary>
-			public double divider;
+			public double divider = divider;
 
 			/// <summary>
 			/// Power line frequency in Hertz
 			/// </summary>
-			public double powerFreq;
+			public double powerFreq = powerFreq;
 
 			/// <summary>
 			/// Video chip model
 			/// </summary>
-			public Mos656x.model_t vicModel;
+			public Mos656x.model_t vicModel = vicModel;
 		}
 
-		private class cia_model_data_t
+		private class cia_model_data_t(Mos652x.model_t ciaModel)
 		{
-			public cia_model_data_t(Mos652x.model_t ciaModel)
-			{
-				this.ciaModel = ciaModel;
-			}
 
 			/// <summary>
 			/// CIA chip model
 			/// </summary>
-			public Mos652x.model_t ciaModel;
+			public Mos652x.model_t ciaModel = ciaModel;
 		}
 
 		// Color burst frequencies:

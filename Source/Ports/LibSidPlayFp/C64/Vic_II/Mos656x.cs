@@ -51,18 +51,12 @@ namespace Polycode.NostalgicPlayer.Ports.LibSidPlayFp.C64.Vic_II
 
 		private delegate event_clock_t ClockFunc();
 
-		private class model_data_t
+		private class model_data_t(uint rasterLines, uint cyclesPerLine, ClockFunc clock)
 		{
-			public model_data_t(uint rasterLines, uint cyclesPerLine, ClockFunc clock)
-			{
-				this.rasterLines = rasterLines;
-				this.cyclesPerLine = cyclesPerLine;
-				this.clock = clock;
-			}
 
-			public uint rasterLines;
-			public uint cyclesPerLine;
-			public ClockFunc clock;
+			public uint rasterLines = rasterLines;
+			public uint cyclesPerLine = cyclesPerLine;
+			public ClockFunc clock = clock;
 		}
 
 		private readonly model_data_t[] modelData;
